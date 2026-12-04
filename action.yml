@@ -1,0 +1,22 @@
+name: Check domain PQC
+description: Check TLS 1.3 hybrid key exchange for a list of HTTPS hostnames.
+inputs:
+  domains-file:
+    description: Path to the domain list in the checked-out caller repository.
+    required: false
+    default: domains.txt
+outputs:
+  results:
+    description: JSON array with one result per distinct hostname.
+    value: ${{ steps.check.outputs.results }}
+runs:
+  using: composite
+  steps:
+    - name: Check TLS key exchange
+      id: check
+      shell: bash
+      working-directory: ${{ github.workspace }}
+      env:
+        DOMAINS_FILE: ${{ inputs.domains-file }}
+      run: |
+        python3 "$GITHUB_ACTION_PATH/check_pqc.py" "$DOMAINS_FILE" | tee -a "$GITHUB_STEP_SUMMARY"

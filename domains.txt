@@ -1,0 +1,3 @@
+# One HTTPS hostname per line, without a scheme, port, or path.
+# Replace this example with the domains you want to check.
+digital.canada.ca
