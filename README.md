@@ -12,8 +12,6 @@ example.com
 www.example.com
 ```
 
-The following workflow assumes the action has been published. Replace `YOUR-ORG/pqc-check-action@v1` with the repository and tag or commit SHA you publish.
-
 ```yaml
 name: Check domain PQC
 on: workflow_dispatch
