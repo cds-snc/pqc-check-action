@@ -61,6 +61,11 @@ Use `steps.pqc.outputs.results` in a subsequent step. For example, this prints t
 
 Each entry contains `domain`, `result`, `mixed_offer`, and `hybrid_only_retry`. The two probe fields contain the observed group or a diagnostic message. A skipped probe has the value `null`.
 
+## Example result
+| Domain | Result | Mixed offer | Hybrid-only retry |
+| --- | --- | --- | --- |
+| digital.canada.ca | Hybrid negotiated | X25519MLKEM768 | — |
+
 ## Run from this repository
 
 The included **Check domain PQC** workflow uses the local action and the sample `domains.txt`. You can also run the checker and its tests locally:
